@@ -52,6 +52,10 @@ Everything in `PosterParams`, plus:
 
 | prop | | |
 |---|---|---|
+| `posterUrl` / `hostedLink` | string | Give one. `hostedLink` is the token or the whole link of a hosted preview from the dashboard; the preview then takes the poster, sizes and frames from it. |
+| `mode` | `auto` \| `2d` \| `ar` | The view mode of this button. Absent: the shop default. |
+| `ar` | boolean | `false` turns AR off for this poster; `true` turns it on where the shop shows AR on chosen products only. |
+| `printDepth`, `printEdge` | | The depth of the print (`"4cm"`, at most 10 cm) and its sides (`wrap`, `mirror` or `#rrggbb`), for the 3D view and AR. |
 | `posterSizes` | `string[]` or `string` | An array is joined with commas for you. `'Large=50x70cm'` names a size: the size button shows the name with the size beside it. |
 | `offers` | `PosterOffer[]` | What you sell of this poster, for the action at the end of the preview. |
 | `sizesFrom` | `auto` or a selector | Reads the sizes from a size control on the page instead. |

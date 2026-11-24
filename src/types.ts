@@ -28,7 +28,13 @@ export type ViewMode = 'auto' | '2d' | 'ar'
 export type PosterFit = 'auto' | 'cover' | 'stretch'
 
 export interface PosterParams {
+  /** Empty for a mount that names a hosted link instead (ADR 372). */
   posterUrl: string
+  /**
+   * The token of a hosted preview link, from `data-hosted-link` (ADR 372). The preview gets the
+   * poster from the link when it opens. Only set when the mount has no `data-poster-url`.
+   */
+  hostedLink?: string
   posterTitle?: string
   /**
    * The unit for a value in this object that does not give one. Refer to

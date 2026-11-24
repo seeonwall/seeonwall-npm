@@ -334,6 +334,30 @@ describe('SeeOnWallButton', () => {
     expect(shared?.hasAttribute('data-gallery-wall')).toBe(false)
   })
 
+  it('passes the hosted link, the view mode, AR and the print sides', async () => {
+    const { SeeOnWallButton } = await loadModule()
+
+    const { container } = render(
+      <>
+        <SeeOnWallButton hostedLink="abc123" mode="ar" ar printDepth="4cm" printEdge="mirror" />
+        <SeeOnWallButton posterUrl="https://shop.example/p.jpg" ar={false} />
+        <SeeOnWallButton posterUrl="https://shop.example/q.jpg" />
+      </>,
+    )
+    const [hosted, noAr, plain] = container.querySelectorAll('.seeonwall-button')
+
+    expect(hosted?.hasAttribute('data-poster-url')).toBe(false)
+    expect(hosted?.getAttribute('data-hosted-link')).toBe('abc123')
+    expect(hosted?.getAttribute('data-mode')).toBe('ar')
+    expect(hosted?.getAttribute('data-ar')).toBe('on')
+    expect(hosted?.getAttribute('data-print-depth')).toBe('4cm')
+    expect(hosted?.getAttribute('data-print-edge')).toBe('mirror')
+    expect(noAr?.getAttribute('data-ar')).toBe('off')
+    for (const name of ['data-hosted-link', 'data-mode', 'data-ar', 'data-print-depth', 'data-print-edge']) {
+      expect(plain?.hasAttribute(name)).toBe(false)
+    }
+  })
+
   it('leaves out a frame preset that you do not give', async () => {
     const { SeeOnWallButton } = await loadModule()
 

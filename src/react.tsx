@@ -193,8 +193,13 @@ export interface SeeOnWallButtonStyleProps {
 }
 
 export interface SeeOnWallButtonProps
-  extends Omit<PosterParams, 'posterSizes'>,
+  extends Omit<PosterParams, 'posterUrl' | 'posterSizes'>,
     SeeOnWallButtonStyleProps {
+  /**
+   * The image of the poster. Give this value or {@link hostedLink}. With both, the widget uses
+   * this value.
+   */
+  posterUrl?: string
   /**
    * The sizes that the shopper can select. Give an array, for example
    * `['30x40', '50x70']`. A string with commas also works.
@@ -257,6 +262,7 @@ function attr(
 export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
   const {
     posterUrl,
+    hostedLink,
     posterTitle,
     sizeUnit,
     posterWidth,
@@ -275,6 +281,10 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
     frameOptions,
     frameSizeIncluded,
     galleryWall,
+    mode,
+    ar,
+    printDepth,
+    printEdge,
     offers,
     variant,
     fullWidth,
@@ -292,6 +302,7 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
 
   const attributes: Record<string, string> = {}
   attr(attributes, 'data-poster-url', posterUrl)
+  attr(attributes, 'data-hosted-link', hostedLink)
   attr(attributes, 'data-poster-title', posterTitle)
   attr(attributes, 'data-size-unit', sizeUnit)
   attr(attributes, 'data-poster-width', posterWidth)
@@ -322,6 +333,13 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
   if (galleryWall === false) {
     attributes['data-gallery-wall'] = 'off'
   }
+  attr(attributes, 'data-mode', mode)
+  // The widget reads `on` and `off`. Absent: the shop decides.
+  if (ar !== undefined) {
+    attributes['data-ar'] = ar ? 'on' : 'off'
+  }
+  attr(attributes, 'data-print-depth', printDepth)
+  attr(attributes, 'data-print-edge', printEdge)
   // The widget reads the offers as JSON from one attribute. An empty list is not written: the
   // widget then has nothing to match, which is what an absent attribute already means.
   if (offers && offers.length > 0) {
