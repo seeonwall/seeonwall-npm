@@ -180,6 +180,12 @@ export interface PosterParams {
    */
   galleryWall?: boolean
   /**
+   * `room` opens a new preview with the poster in a sample room, in place of the first screen
+   * with the choice of a wall (ADR 397). The widget reads it from `data-start="room"`. Each
+   * such open is a poster view. Absent: the first screen.
+   */
+  start?: 'room'
+  /**
    * The view mode of this button (ADR 341 section 5): `2d` shows no AR, `auto` adds AR to the
    * photo and the room, `ar` shows AR only.
    *

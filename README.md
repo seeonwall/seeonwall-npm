@@ -276,6 +276,16 @@ poster alone on its wall, for a piece that is not sold as part of a set:
 <SeeOnWallButton posterUrl={product.image} galleryWall={false} />
 ```
 
+### Open in a sample room
+
+`start="room"` opens the preview with the poster already in a sample room, instead of the first
+screen where the shopper picks a wall. Each open is then a poster view. A shopper who already has
+a wall goes to that wall.
+
+```tsx
+<SeeOnWallButton posterUrl={product.image} start="room" />
+```
+
 ### When the image and the size disagree
 
 An image with other proportions than the size — one photo sold as 45x60 and as 80x120 — is
@@ -315,7 +325,8 @@ The shapes above are `data-button-variant="outline" | "glyph" | "icon"` on the m
 selector in the same attribute, reads the sizes from a size control on the page.
 
 `data-poster-mat` and `data-poster-mat-color` carry the mat above, `data-poster-fit`
-the fit, and `data-gallery-wall="off"` keeps the poster alone on its wall.
+the fit, `data-gallery-wall="off"` keeps the poster alone on its wall, and `data-start="room"`
+opens the preview in a sample room.
 
 `data-poster-offers` carries the offers above as a JSON array, and works the same way:
 
