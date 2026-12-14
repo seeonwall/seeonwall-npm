@@ -286,6 +286,24 @@ a wall goes to that wall.
 <SeeOnWallButton posterUrl={product.image} start="room" />
 ```
 
+`start` also takes the id of one of your rooms, to open that room first. When the poster does not
+fit that room, or the room is no longer in your list, the preview opens the best room instead. The
+ids of your rooms are in `GET https://seeonwall.com/api/shops/YOUR_SHOP_ID/room-templates/published`.
+
+```tsx
+<SeeOnWallButton posterUrl={product.image} start="living-room-1" />
+```
+
+### Open on more artworks
+
+`panel="shop"` opens the More artworks column of the preview at the start, so the shopper sees your
+other posters next to the wall. It needs More artworks turned on for your shop, and it opens only
+where the window is wide enough for a side column.
+
+```tsx
+<SeeOnWallButton posterUrl={product.image} panel="shop" />
+```
+
 ### When the image and the size disagree
 
 An image with other proportions than the size — one photo sold as 45x60 and as 80x120 — is
@@ -325,8 +343,9 @@ The shapes above are `data-button-variant="outline" | "glyph" | "icon"` on the m
 selector in the same attribute, reads the sizes from a size control on the page.
 
 `data-poster-mat` and `data-poster-mat-color` carry the mat above, `data-poster-fit`
-the fit, `data-gallery-wall="off"` keeps the poster alone on its wall, and `data-start="room"`
-opens the preview in a sample room.
+the fit, `data-gallery-wall="off"` keeps the poster alone on its wall, `data-start="room"`
+(or the id of a room) opens the preview in a sample room, and `data-panel="shop"` opens it on more
+artworks.
 
 `data-poster-offers` carries the offers above as a JSON array, and works the same way:
 

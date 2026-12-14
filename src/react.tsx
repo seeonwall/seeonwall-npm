@@ -282,6 +282,7 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
     frameSizeIncluded,
     galleryWall,
     start,
+    panel,
     mode,
     ar,
     printDepth,
@@ -335,6 +336,7 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
     attributes['data-gallery-wall'] = 'off'
   }
   attr(attributes, 'data-start', start)
+  attr(attributes, 'data-panel', panel)
   attr(attributes, 'data-mode', mode)
   // The widget reads `on` and `off`. Absent: the shop decides.
   if (ar !== undefined) {

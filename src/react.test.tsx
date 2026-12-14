@@ -334,19 +334,23 @@ describe('SeeOnWallButton', () => {
     expect(shared?.hasAttribute('data-gallery-wall')).toBe(false)
   })
 
-  it('writes start only when it is room', async () => {
+  it('writes start and panel only when they are given', async () => {
     const { SeeOnWallButton } = await loadModule()
 
     const { container } = render(
       <>
         <SeeOnWallButton posterUrl="https://shop.example/a.jpg" start="room" />
         <SeeOnWallButton posterUrl="https://shop.example/b.jpg" />
+        <SeeOnWallButton posterUrl="https://shop.example/c.jpg" start="living-room-1" panel="shop" />
       </>,
     )
-    const [room, first] = container.querySelectorAll('.seeonwall-button')
+    const [room, first, named] = container.querySelectorAll('.seeonwall-button')
 
     expect(room?.getAttribute('data-start')).toBe('room')
     expect(first?.hasAttribute('data-start')).toBe(false)
+    expect(first?.hasAttribute('data-panel')).toBe(false)
+    expect(named?.getAttribute('data-start')).toBe('living-room-1')
+    expect(named?.getAttribute('data-panel')).toBe('shop')
   })
 
   it('passes the hosted link, the view mode, AR and the print sides', async () => {
