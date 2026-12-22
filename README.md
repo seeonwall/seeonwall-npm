@@ -276,6 +276,32 @@ poster alone on its wall, for a piece that is not sold as part of a set:
 <SeeOnWallButton posterUrl={product.image} galleryWall={false} />
 ```
 
+### A set of several pieces
+
+When one image shows a set, `posterInset` marks each piece: `left,top,width,height` in percent of
+the image, with a `;` between the pieces. A set has 2 to 8 pieces, and they cannot overlap.
+`posterSizes` is then the size of one piece.
+
+```tsx
+<SeeOnWallButton
+  posterUrl={product.image}
+  posterInset="8,22,24.5,33;37.8,22,24.5,33;67.4,22,24.5,33"
+  posterSizes="50x70cm"
+  layout="row"
+  layoutGap={10}
+  layoutLocked
+/>
+```
+
+| prop | |
+|---|---|
+| `layout` | `row`, `col` or `grid`. `grid` needs 4 or more pieces. Absent: the layout of the pieces in the image. |
+| `layoutGap` | The gap between the pieces in centimetres, 0 to 30. Absent: 5. |
+| `layoutLocked` | `true` stops the shopper from changing the layout. |
+
+The three props apply only to a set. The widget ignores a value that is not valid and writes a
+warning in the browser console.
+
 ### Open in a sample room
 
 `start="room"` opens the preview with the poster already in a sample room, instead of the first
@@ -345,7 +371,8 @@ selector in the same attribute, reads the sizes from a size control on the page.
 `data-poster-mat` and `data-poster-mat-color` carry the mat above, `data-poster-fit`
 the fit, `data-gallery-wall="off"` keeps the poster alone on its wall, `data-start="room"`
 (or the id of a room) opens the preview in a sample room, and `data-panel="shop"` opens it on more
-artworks.
+artworks. For a set, `data-poster-inset` marks the pieces, and `data-layout`, `data-layout-gap` and
+`data-layout-locked="true"` carry the layout.
 
 `data-poster-offers` carries the offers above as a JSON array, and works the same way:
 

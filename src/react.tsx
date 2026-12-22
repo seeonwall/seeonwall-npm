@@ -241,7 +241,7 @@ export interface SeeOnWallButtonProps
 function attr(
   target: Record<string, string>,
   name: string,
-  value: string | number | undefined,
+  value: string | number | boolean | undefined,
 ): void {
   if (value !== undefined && value !== '') {
     target[name] = String(value)
@@ -282,6 +282,9 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
     frameSizeIncluded,
     galleryWall,
     start,
+    layout,
+    layoutGap,
+    layoutLocked,
     panel,
     mode,
     ar,
@@ -336,6 +339,9 @@ export function SeeOnWallButton(props: SeeOnWallButtonProps): ReactElement {
     attributes['data-gallery-wall'] = 'off'
   }
   attr(attributes, 'data-start', start)
+  attr(attributes, 'data-layout', layout)
+  attr(attributes, 'data-layout-gap', layoutGap)
+  attr(attributes, 'data-layout-locked', layoutLocked)
   attr(attributes, 'data-panel', panel)
   attr(attributes, 'data-mode', mode)
   // The widget reads `on` and `off`. Absent: the shop decides.

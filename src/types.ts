@@ -187,6 +187,17 @@ export interface PosterParams {
    */
   start?: string
   /**
+   * The layout of a set (ADR 425): `row`, `col` or `grid`. `grid` needs 4 or more pieces. The
+   * widget reads it from `data-layout`. Absent: the layout of the rectangles.
+   *
+   * This and the two values below apply only when {@link posterInset} has 2 or more rectangles.
+   */
+  layout?: string
+  /** The gap between the pieces of a set, in centimetres, 0 to 30 (ADR 425). From `data-layout-gap`. Absent: 5 cm. */
+  layoutGap?: number | string
+  /** True: the shopper cannot change the layout of the set (ADR 425). From `data-layout-locked`. */
+  layoutLocked?: boolean | string
+  /**
    * `shop` opens the More artworks column of the preview at the start, where the window has
    * room for it (ADR 423). The widget reads it from `data-panel`. Absent: the preview decides.
    */

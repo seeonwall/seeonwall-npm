@@ -353,6 +353,31 @@ describe('SeeOnWallButton', () => {
     expect(named?.getAttribute('data-panel')).toBe('shop')
   })
 
+  it('writes the layout of a set, and keeps a gap of 0', async () => {
+    const { SeeOnWallButton } = await loadModule()
+
+    const { container } = render(
+      <>
+        <SeeOnWallButton
+          posterUrl="https://shop.example/set.jpg"
+          posterInset="5,20,40,60;55,20,40,60"
+          layout="row"
+          layoutGap={0}
+          layoutLocked
+        />
+        <SeeOnWallButton posterUrl="https://shop.example/a.jpg" />
+      </>,
+    )
+    const [set, single] = container.querySelectorAll('.seeonwall-button')
+
+    expect(set?.getAttribute('data-layout')).toBe('row')
+    expect(set?.getAttribute('data-layout-gap')).toBe('0')
+    expect(set?.getAttribute('data-layout-locked')).toBe('true')
+    expect(single?.hasAttribute('data-layout')).toBe(false)
+    expect(single?.hasAttribute('data-layout-gap')).toBe(false)
+    expect(single?.hasAttribute('data-layout-locked')).toBe(false)
+  })
+
   it('passes the hosted link, the view mode, AR and the print sides', async () => {
     const { SeeOnWallButton } = await loadModule()
 
